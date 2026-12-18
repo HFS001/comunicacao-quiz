@@ -93,7 +93,7 @@
   showBest();
 
   // order: question indices; optOrder[p]: option order for position p; picks[p]: chosen option index or null
-  let order = [], optOrder = [], picks = [], pos = 0, wrong = [];
+  let order = [], optOrder = [], picks = [], cheats = [], pos = 0, wrong = [];
 
   const start = (indices) => {
     order = $("#shuffleQ").checked ? shuffle(indices) : indices.slice();
@@ -107,6 +107,7 @@
       return opts;
     });
     picks = order.map(() => null);
+    cheats = order.map(() => false);
     pos = 0; wrong = [];
     $("#quizStart").classList.add("hidden");
     $("#quizEnd").classList.add("hidden");
@@ -131,17 +132,20 @@
       <ul class="opts">${optOrder[pos].map((j) => {
         let cls = "";
         if (pick !== null) cls = j === q.a ? "correct" : j === pick ? "wrong" : "";
+        else if (cheats[pos] && j === q.a) cls = "hint";
         return `<li class="opt ${cls}" data-j="${j}"><span class="dot"></span><div class="body">${esc(q.o[j][0])}<div class="fa">${esc(q.o[j][1])}</div></div></li>`;
       }).join("")}</ul>`;
     $("#qCounter").textContent = `Pergunta ${pos + 1} / ${order.length} · respondidas ${answeredCount()}`;
     $("#liveScore").textContent = `✓ ${score()}`;
     $("#progressBar").style.width = `${(answeredCount() / order.length) * 100}%`;
     $("#prevBtn").disabled = pos === 0;
+    $("#cheatBtn").classList.toggle("on", cheats[pos]);
+    $("#cheatBtn").disabled = pick !== null;
     $("#nextBtn").disabled = pos === order.length - 1;
     $("#dots").innerHTML = order.map((qi2, i) => {
       const p = picks[i];
       const cls = p === null ? "" : p === QUESTIONS[qi2].a ? "ok" : "bad";
-      return `<button data-p="${i}" class="${cls}${i === pos ? " cur" : ""}">${i + 1}</button>`;
+      return `<button data-p="${i}" class="${cls}${i === pos ? " cur" : ""}${cheats[i] ? " cheat" : ""}">${i + 1}</button>`;
     }).join("");
   };
 
@@ -154,6 +158,11 @@
     render();
   });
   $("#dots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.p); });
+  $("#cheatBtn").addEventListener("click", () => {
+    if (picks[pos] !== null) return;
+    cheats[pos] = !cheats[pos];
+    render();
+  });
   $("#prevBtn").addEventListener("click", () => goTo(pos - 1));
   $("#nextBtn").addEventListener("click", () => goTo(pos + 1));
   document.addEventListener("keydown", (e) => {
@@ -184,6 +193,9 @@
     $("#endDetail").innerHTML =
       `${s} certas · ${total - s - unanswered} erradas · ${unanswered} sem resposta (contam como erradas)<br>` +
       `<span class="fa-inline" dir="rtl">${toFaDigits(s)} درست · ${toFaDigits(total - s - unanswered)} اشتباه · ${toFaDigits(unanswered)} بی‌پاسخ (اشتباه حساب می‌شود)</span>`;
+    const cheated = cheats.filter(Boolean).length;
+    if (cheated) $("#endDetail").innerHTML +=
+      `<br>👀 Usou a cola em ${cheated} pergunta(s) · <span class="fa-inline" dir="rtl">در ${toFaDigits(cheated)} سؤال تقلب کردید</span>`;
     $("#retryWrong").classList.toggle("hidden", wrong.length === 0);
     if (total === QUESTIONS.length) {
       const best = +localStorage.getItem("bestScore") || 0;

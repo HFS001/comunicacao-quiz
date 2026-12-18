@@ -119,6 +119,12 @@ body.hide-answers #studyList .opt.correct .dot::after { content: ""; }
 .dots button.ok { background: var(--green); border-color: var(--green); color: #fff; }
 .dots button.bad { background: var(--red); border-color: var(--red); color: #fff; }
 .dots button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.btn-cheat { color: #9a6a00; border-color: #e6b94a; }
+.btn-cheat:hover, .btn-cheat.on { background: #fff4dc; border-color: #e6b94a; }
+.opt.hint { background: #fff4dc; border-color: #e6b94a !important; }
+.opt.hint .dot { border-color: #e6b94a; background: #e6b94a; }
+.opt.hint .dot::after { content: "★"; }
+.dots button.cheat::after { content: "👀"; font-size: 8px; position: relative; top: -10px; margin-left: -4px; }
 .chip { padding: 6px 12px; border-radius: 20px; font-size: .9rem; }
 .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip.active .fa-inline { color: #d9d0ff; }
