@@ -92,86 +92,147 @@
   };
   showBest();
 
-  let order = [], pos = 0, score = 0, wrong = [], answered = false;
+  // order: question indices; optOrder[p]: option order for position p; picks[p]: chosen option index or null
+  let order = [], optOrder = [], picks = [], pos = 0, wrong = [];
 
   const start = (indices) => {
     order = $("#shuffleQ").checked ? shuffle(indices) : indices.slice();
-    pos = 0; score = 0; wrong = [];
+    optOrder = order.map((qi) => {
+      let opts = QUESTIONS[qi].o.map((_, j) => j);
+      if ($("#shuffleO").checked) {
+        // keep "Todas as respostas..." answers last
+        const last = opts.filter((j) => /^Todas as respostas/i.test(QUESTIONS[qi].o[j][0]));
+        opts = shuffle(opts.filter((j) => !last.includes(j))).concat(last);
+      }
+      return opts;
+    });
+    picks = order.map(() => null);
+    pos = 0; wrong = [];
     $("#quizStart").classList.add("hidden");
     $("#quizEnd").classList.add("hidden");
+    $("#review").classList.add("hidden");
     $("#quizRun").classList.remove("hidden");
     render();
   };
 
+  const score = () => picks.filter((p, i) => p !== null && p === QUESTIONS[order[i]].a).length;
+  const answeredCount = () => picks.filter((p) => p !== null).length;
+
   const render = () => {
-    answered = false;
-    const qi = order[pos], q = QUESTIONS[qi];
-    let opts = q.o.map((o, j) => ({ o, j }));
-    // keep "Todas as respostas..." style answers last when shuffling
-    if ($("#shuffleO").checked) {
-      const last = opts.filter((x) => /^Todas as respostas/i.test(x.o[0]));
-      opts = shuffle(opts.filter((x) => !last.includes(x))).concat(last);
-    }
+    const qi = order[pos], q = QUESTIONS[qi], pick = picks[pos];
     const card = $("#quizCard");
-    card.className = "card";
+    card.className = "card" + (pick !== null ? " answered" : "");
     card.innerHTML = `
       <div class="q-head">
         <span class="q-num">${qi + 1}</span>
         <div class="q-text">${esc(q.q)}<div class="fa">${esc(q.fa)}</div></div>
         <button class="btn-fa-sm" title="Ver tradução em persa">فا</button>
       </div>
-      <ul class="opts">${opts.map(({ o, j }) =>
-        `<li class="opt" data-j="${j}"><span class="dot"></span><div class="body">${esc(o[0])}<div class="fa">${esc(o[1])}</div></div></li>`).join("")}</ul>`;
-    $("#qCounter").textContent = `Pergunta ${pos + 1} / ${order.length}`;
-    $("#liveScore").textContent = `✓ ${score}`;
-    $("#progressBar").style.width = `${(pos / order.length) * 100}%`;
-    $("#nextBtn").disabled = true;
-    $("#nextBtn").innerHTML = pos === order.length - 1
-      ? 'Ver resultado <span class="fa-inline">دیدن نتیجه</span>'
-      : 'Próxima <span class="fa-inline">بعدی</span>';
+      <ul class="opts">${optOrder[pos].map((j) => {
+        let cls = "";
+        if (pick !== null) cls = j === q.a ? "correct" : j === pick ? "wrong" : "";
+        return `<li class="opt ${cls}" data-j="${j}"><span class="dot"></span><div class="body">${esc(q.o[j][0])}<div class="fa">${esc(q.o[j][1])}</div></div></li>`;
+      }).join("")}</ul>`;
+    $("#qCounter").textContent = `Pergunta ${pos + 1} / ${order.length} · respondidas ${answeredCount()}`;
+    $("#liveScore").textContent = `✓ ${score()}`;
+    $("#progressBar").style.width = `${(answeredCount() / order.length) * 100}%`;
+    $("#prevBtn").disabled = pos === 0;
+    $("#nextBtn").disabled = pos === order.length - 1;
+    $("#dots").innerHTML = order.map((qi2, i) => {
+      const p = picks[i];
+      const cls = p === null ? "" : p === QUESTIONS[qi2].a ? "ok" : "bad";
+      return `<button data-p="${i}" class="${cls}${i === pos ? " cur" : ""}">${i + 1}</button>`;
+    }).join("");
   };
+
+  const goTo = (p) => { if (p >= 0 && p < order.length) { pos = p; render(); } };
 
   $("#quizCard").addEventListener("click", (e) => {
     const li = e.target.closest(".opt");
-    if (!li || answered) return;
-    answered = true;
-    const qi = order[pos], correct = QUESTIONS[qi].a, picked = +li.dataset.j;
-    $("#quizCard").classList.add("answered");
-    $("#quizCard").querySelector(`.opt[data-j="${correct}"]`).classList.add("correct");
-    if (picked === correct) score++;
-    else { li.classList.add("wrong"); wrong.push(qi); }
-    $("#liveScore").textContent = `✓ ${score}`;
-    $("#nextBtn").disabled = false;
+    if (!li || picks[pos] !== null) return;
+    picks[pos] = +li.dataset.j;
+    render();
+  });
+  $("#dots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goTo(+b.dataset.p); });
+  $("#prevBtn").addEventListener("click", () => goTo(pos - 1));
+  $("#nextBtn").addEventListener("click", () => goTo(pos + 1));
+  document.addEventListener("keydown", (e) => {
+    if ($("#quizRun").classList.contains("hidden") || e.target.matches("input")) return;
+    if (e.key === "ArrowLeft") goTo(pos - 1);
+    if (e.key === "ArrowRight") goTo(pos + 1);
   });
 
-  $("#nextBtn").addEventListener("click", () => {
-    if (++pos < order.length) { render(); window.scrollTo(0, 0); return; }
+  $("#finishBtn").addEventListener("click", () => {
+    const left = order.length - answeredCount();
+    if (left > 0 && !confirm(
+      `Ainda tem ${left} pergunta(s) sem resposta — contam como erradas. Terminar?\n\n` +
+      `${toFaDigits(left)} سؤال بی‌پاسخ مانده و اشتباه حساب می‌شود. پایان؟`)) return;
     finish();
   });
 
   const finish = () => {
     $("#quizRun").classList.add("hidden");
     $("#quizEnd").classList.remove("hidden");
-    $("#progressBar").style.width = "100%";
-    const pct = Math.round((score / order.length) * 100);
+    const s = score(), total = order.length, unanswered = total - answeredCount();
+    wrong = order.filter((qi, i) => picks[i] !== QUESTIONS[qi].a); // wrong + unanswered
+    const pct = Math.round((s / total) * 100);
     $("#finalPct").textContent = pct + "%";
     $(".ring").classList.toggle("bad", pct < 50);
     $("#endMsg").innerHTML = pct >= 50
       ? 'Parabéns! <span class="fa-inline">آفرین!</span>'
       : 'Continue a praticar <span class="fa-inline">به تمرین ادامه دهید</span>';
-    $("#endDetail").innerHTML = `${score} de ${order.length} certas · <span class="fa-inline" dir="rtl">${toFaDigits(score)} از ${toFaDigits(order.length)} درست</span>`;
+    $("#endDetail").innerHTML =
+      `${s} certas · ${total - s - unanswered} erradas · ${unanswered} sem resposta (contam como erradas)<br>` +
+      `<span class="fa-inline" dir="rtl">${toFaDigits(s)} درست · ${toFaDigits(total - s - unanswered)} اشتباه · ${toFaDigits(unanswered)} بی‌پاسخ (اشتباه حساب می‌شود)</span>`;
     $("#retryWrong").classList.toggle("hidden", wrong.length === 0);
-    if (order.length === QUESTIONS.length) {
+    if (total === QUESTIONS.length) {
       const best = +localStorage.getItem("bestScore") || 0;
       if (pct > best) localStorage.setItem("bestScore", pct);
       showBest();
     }
+    window.scrollTo(0, 0);
   };
+
+  /* ---------- Review answers after finishing ---------- */
+  let reviewFilter = "all";
+  const renderReview = () => {
+    $("#reviewList").innerHTML = order.map((qi, i) => {
+      const q = QUESTIONS[qi], p = picks[i];
+      const status = p === null ? "skip" : p === q.a ? "ok" : "bad";
+      if (reviewFilter === "ok" && status !== "ok") return "";
+      if (reviewFilter === "wrong" && status === "ok") return "";
+      const tag = { ok: "✓ Certa · درست", bad: "✕ Errada · اشتباه", skip: "— Sem resposta · بی‌پاسخ" }[status];
+      return `<article class="card">
+        <div class="q-head">
+          <span class="q-num">${i + 1}</span>
+          <div class="q-text">${esc(q.q)}<div class="fa">${esc(q.fa)}</div></div>
+          <span class="tag ${status}">${tag}</span>
+          <button class="btn-fa-sm" title="Ver tradução em persa">فا</button>
+        </div>
+        <ul class="opts">${optOrder[i].map((j) => {
+          const cls = j === q.a ? "correct" : j === p ? "wrong" : "";
+          const mine = j === p ? '<span class="your">(a sua resposta · پاسخ شما)</span>' : "";
+          return `<li class="opt ${cls}"><span class="dot"></span><div class="body">${esc(q.o[j][0])}${mine}<div class="fa">${esc(q.o[j][1])}</div></div></li>`;
+        }).join("")}</ul>
+      </article>`;
+    }).join("") || '<p class="muted center">Nada aqui · چیزی نیست</p>';
+  };
+  $("#reviewBtn").addEventListener("click", () => {
+    const open = $("#review").classList.toggle("hidden") === false;
+    if (open) { renderReview(); $("#review").scrollIntoView({ behavior: "smooth" }); }
+  });
+  document.querySelectorAll(".review-filter .chip").forEach((c) =>
+    c.addEventListener("click", () => {
+      reviewFilter = c.dataset.f;
+      document.querySelectorAll(".review-filter .chip").forEach((x) => x.classList.toggle("active", x === c));
+      renderReview();
+    }));
 
   $("#startBtn").addEventListener("click", () => start(QUESTIONS.map((_, i) => i)));
   $("#retryWrong").addEventListener("click", () => start(wrong));
   $("#restartBtn").addEventListener("click", () => {
     $("#quizEnd").classList.add("hidden");
+    $("#review").classList.add("hidden");
     $("#quizStart").classList.remove("hidden");
   });
 })();

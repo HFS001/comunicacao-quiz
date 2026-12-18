@@ -50,8 +50,11 @@
         <div class="quiz-meta"><span id="qCounter"></span><span id="liveScore"></span></div>
         <div id="quizCard"></div>
         <div class="quiz-nav">
-          <button id="nextBtn" class="btn btn-primary" disabled>Próxima <span class="fa-inline">بعدی</span></button>
+          <button id="prevBtn" class="btn">← Anterior <span class="fa-inline">قبلی</span></button>
+          <button id="finishBtn" class="btn btn-end">Terminar <span class="fa-inline">پایان</span></button>
+          <button id="nextBtn" class="btn btn-primary">Próxima <span class="fa-inline">بعدی</span> →</button>
         </div>
+        <div id="dots" class="dots"></div>
       </div>
 
       <div id="quizEnd" class="card center hidden">
@@ -60,8 +63,18 @@
         <p id="endDetail"></p>
         <div class="end-actions">
           <button id="retryWrong" class="btn btn-primary">Repetir erradas <span class="fa-inline">تکرار اشتباه‌ها</span></button>
+          <button id="reviewBtn" class="btn">Rever respostas <span class="fa-inline">مرور پاسخ‌ها</span></button>
           <button id="restartBtn" class="btn">Recomeçar <span class="fa-inline">از اول</span></button>
         </div>
+      </div>
+
+      <div id="review" class="hidden">
+        <div class="toolbar review-filter">
+          <button class="btn chip active" data-f="all">Todas <span class="fa-inline">همه</span></button>
+          <button class="btn chip" data-f="wrong">Erradas <span class="fa-inline">اشتباه‌ها</span></button>
+          <button class="btn chip" data-f="ok">Certas <span class="fa-inline">درست‌ها</span></button>
+        </div>
+        <div id="reviewList"></div>
       </div>
     </section>
   </main>

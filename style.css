@@ -108,7 +108,26 @@ body.hide-answers #studyList .opt.correct .dot::after { content: ""; }
 .progress { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
 #progressBar { height: 100%; background: var(--green); width: 0; transition: width .3s; }
 .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
-.quiz-nav { display: flex; justify-content: flex-end; }
+.quiz-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.btn-end { color: var(--red); border-color: var(--red); }
+.btn-end:hover { background: var(--red-soft); border-color: var(--red); }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; justify-content: center; }
+.dots button {
+  width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: #fff;
+  font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; color: var(--muted); padding: 0;
+}
+.dots button.ok { background: var(--green); border-color: var(--green); color: #fff; }
+.dots button.bad { background: var(--red); border-color: var(--red); color: #fff; }
+.dots button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.chip { padding: 6px 12px; border-radius: 20px; font-size: .9rem; }
+.chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip.active .fa-inline { color: #d9d0ff; }
+.tag { font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; flex-shrink: 0; margin-top: 2px; }
+.tag.ok { background: var(--green-soft); color: var(--green); }
+.tag.bad { background: var(--red-soft); color: var(--red); }
+.tag.skip { background: #fff4dc; color: #9a6a00; }
+.your { font-size: .75rem; font-weight: 800; color: var(--muted); margin-inline-start: 6px; }
+@media (max-width: 560px) { .quiz-nav .btn { padding: 9px 10px; font-size: .9rem; } }
 .muted { color: var(--muted); }
 .ring {
   width: 130px; height: 130px; margin: 6px auto 10px; border-radius: 50%; border: 10px solid var(--green);
