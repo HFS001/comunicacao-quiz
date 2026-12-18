@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="home">
   <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -38,7 +38,7 @@
 
   <footer class="wrap foot">Bom estudo! ✨ <span class="fa-t">موفق باشید!</span></footer>
 
-  <script src="subjects.js?v=5"></script>
+  <script src="subjects.js?v=6"></script>
   <script>
   (() => {
     const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -55,7 +55,7 @@
     document.getElementById("subjectList").innerHTML = SUBJECTS.map((s, i) => {
       const best = store.get("bestScore:" + s.id);
       const meta = s.active
-        ? `<span class="chip-ok">${s.count} perguntas</span>${best ? `<span class="chip-best">🏆 ${best}%</span>` : ""}`
+        ? `${s.featured ? `<span class="chip-best">⭐ Treino para o exame <span class="fa-t">تمرین آزمون</span></span>` : ""}<span class="chip-ok">${s.count} perguntas</span>${best ? `<span class="chip-best">🏆 ${best}%</span>` : ""}`
         : `<span class="chip-soon">🔒 Em breve <span class="fa-t">به‌زودی</span></span>`;
       const inner = `
         <div class="subj-icon">${s.icon}</div>
@@ -66,7 +66,7 @@
         </div>
         <div class="subj-arrow">${s.active ? "→" : ""}</div>`;
       return s.active
-        ? `<a class="subject active" href="${s.id}/" style="--d:${i * 80}ms">${inner}</a>`
+        ? `<a class="subject active${s.featured ? " featured" : ""}" href="${s.id}/" style="--d:${i * 80}ms">${inner}</a>`
         : `<div class="subject locked" aria-disabled="true" style="--d:${i * 80}ms">${inner}</div>`;
     }).join("");
   })();

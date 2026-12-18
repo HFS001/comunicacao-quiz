@@ -298,3 +298,7 @@ body.lang-fa .subj-fa { display: block; margin: 2px 0 0; }
   .subj-icon { width: 46px; height: 46px; font-size: 23px; border-radius: 14px; }
   .subj-title { font-size: .98rem; }
 }
+
+/* Photo that belongs to a question (IMT official bank) */
+.q-img { display: block; width: 100%; max-width: 440px; aspect-ratio: 4 / 3; object-fit: cover; margin: 12px auto 2px; border-radius: 14px; box-shadow: 0 6px 18px rgba(30, 20, 80, .12); background: #eef; }
+.subject.featured { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; }

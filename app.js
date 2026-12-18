@@ -63,7 +63,7 @@
       <div class="q-text">${esc(q.q)}<div class="fa">${esc(q.fa)}</div></div>
       ${extra}
       <button class="fa-btn" title="Ver tradução em persa">فا</button>
-    </div>`;
+    </div>${q.img ? `<img class="q-img" src="${q.img}" alt="" loading="lazy">` : ""}`;
   const optLi = (o, cls = "", attrs = "", after = "") =>
     `<li class="opt ${cls}" ${attrs}><span class="dot"></span><div class="body">${esc(o[0])}${after}<div class="fa">${esc(o[1])}</div></div></li>`;
 
