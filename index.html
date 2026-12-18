@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicação e Relações Interpessoais — Treino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Comunicação e Relações Interpessoais</h1>
+        <p class="sub">Treino para o teste · <span class="fa-inline" dir="rtl">تمرین برای آزمون</span></p>
+      </div>
+      <button id="globalFa" class="btn btn-fa" aria-pressed="false">فارسی</button>
+    </div>
+    <nav class="wrap tabs">
+      <button class="tab active" data-mode="study">📖 Estudar <span class="fa-inline">مطالعه</span></button>
+      <button class="tab" data-mode="quiz">✍️ Praticar <span class="fa-inline">تمرین</span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- STUDY MODE -->
+    <section id="study" class="mode">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Pesquisar pergunta…  /  جستجو…">
+        <label class="chk"><input type="checkbox" id="hideAnswers"> Esconder respostas <span class="fa-inline">پنهان کردن پاسخ‌ها</span></label>
+      </div>
+      <div id="studyList"></div>
+    </section>
+
+    <!-- QUIZ MODE -->
+    <section id="quiz" class="mode hidden">
+      <div id="quizStart" class="card center">
+        <h2>Modo prática <span class="fa-inline">حالت تمرین</span></h2>
+        <p><span id="totalQ"></span> perguntas · <span class="fa-inline" dir="rtl"><span id="totalQfa"></span> سؤال</span></p>
+        <label class="chk"><input type="checkbox" id="shuffleQ" checked> Baralhar perguntas <span class="fa-inline">ترتیب تصادفی سؤال‌ها</span></label>
+        <label class="chk"><input type="checkbox" id="shuffleO" checked> Baralhar respostas <span class="fa-inline">ترتیب تصادفی گزینه‌ها</span></label>
+        <p id="bestScore" class="muted"></p>
+        <button id="startBtn" class="btn btn-primary">Começar <span class="fa-inline">شروع</span></button>
+      </div>
+
+      <div id="quizRun" class="hidden">
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="quiz-meta"><span id="qCounter"></span><span id="liveScore"></span></div>
+        <div id="quizCard"></div>
+        <div class="quiz-nav">
+          <button id="nextBtn" class="btn btn-primary" disabled>Próxima <span class="fa-inline">بعدی</span></button>
+        </div>
+      </div>
+
+      <div id="quizEnd" class="card center hidden">
+        <div class="ring"><span id="finalPct"></span></div>
+        <h2 id="endMsg"></h2>
+        <p id="endDetail"></p>
+        <div class="end-actions">
+          <button id="retryWrong" class="btn btn-primary">Repetir erradas <span class="fa-inline">تکرار اشتباه‌ها</span></button>
+          <button id="restartBtn" class="btn">Recomeçar <span class="fa-inline">از اول</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Bom estudo! · <span dir="rtl">موفق باشید!</span></footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
