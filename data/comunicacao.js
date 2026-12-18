@@ -1,4 +1,5 @@
 // Each question: q = Portuguese, fa = Persian, o = [[pt, fa], ...], a = index of correct option
+const SUBJECT = { id: "comunicacao", title: "Comunicação e Relações Interpessoais", fa: "ارتباطات و روابط بین‌فردی", icon: "💬" };
 const QUESTIONS = [
   { q: "Qual destas é uma barreira à comunicação eficaz entre motorista e cliente?", fa: "کدام یک از این‌ها مانعی برای ارتباط مؤثر بین راننده و مشتری است؟", o: [
     ["Escuta ativa.", "گوش دادن فعال."],

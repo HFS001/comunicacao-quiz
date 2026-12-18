@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b4cf0">
+  <title>Treino IMT TVDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <a href="../" class="back" title="Início">←</a>
+        <div class="logo" id="subjIcon"></div>
+        <div>
+          <h1 id="subjTitle"></h1>
+          <p class="sub"><a href="../">Treino IMT · TVDE</a> <span class="fa-t" id="subjFa"></span></p>
+        </div>
+      </div>
+      <button id="langToggle" class="lang" role="switch" aria-checked="false" title="Mostrar tradução em persa">
+        <span class="lang-opt">PT</span><span class="lang-opt fa-font">فا</span><span class="lang-knob"></span>
+      </button>
+    </div>
+    <nav class="wrap">
+      <div class="seg" id="tabs">
+        <span class="seg-ind"></span>
+        <button class="seg-btn active" data-mode="study">📖 Estudar <span class="fa-t">مطالعه</span></button>
+        <button class="seg-btn" data-mode="quiz">✍️ Praticar <span class="fa-t">تمرین</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- STUDY -->
+    <section id="study" class="mode">
+      <div class="toolbar glass">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l4.39 4.4-1.42 1.4-4.39-4.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+          <input id="search" type="search" placeholder="Pesquisar pergunta…">
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="hideAnswers"><span class="track"></span>
+          Esconder respostas <span class="fa-t">پنهان کردن پاسخ‌ها</span>
+        </label>
+      </div>
+      <p id="studyCount" class="muted small"></p>
+      <div id="studyList"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="mode hidden">
+      <div id="quizStart" class="glass hero pop-in">
+        <div class="hero-icon">🎯</div>
+        <h2>Modo prática <span class="fa-t">حالت تمرین</span></h2>
+        <p class="muted"><b id="totalQ"></b> perguntas · navegue livremente, use a cola quando quiser e termine a qualquer momento.
+          <span class="fa-t">بین سؤال‌ها آزادانه حرکت کنید، هر وقت خواستید از تقلب استفاده کنید و هر زمان آزمون را تمام کنید.</span></p>
+        <div class="opts-row">
+          <label class="switch"><input type="checkbox" id="shuffleQ" checked><span class="track"></span>Baralhar perguntas <span class="fa-t">ترتیب تصادفی سؤال‌ها</span></label>
+          <label class="switch"><input type="checkbox" id="shuffleO" checked><span class="track"></span>Baralhar respostas <span class="fa-t">ترتیب تصادفی گزینه‌ها</span></label>
+        </div>
+        <p id="bestScore" class="best"></p>
+        <button id="startBtn" class="btn btn-primary btn-lg">Começar <span class="fa-t">شروع</span> →</button>
+      </div>
+
+      <div id="quizRun" class="hidden">
+        <div class="run-top glass">
+          <span id="qCounter" class="pill"></span>
+          <div class="bar"><div id="progressBar"></div></div>
+          <span id="liveScore" class="pill pill-ok"></span>
+        </div>
+        <div id="quizStage"><div id="quizCard"></div></div>
+        <div class="quiz-nav">
+          <button id="prevBtn" class="btn btn-ghost">← Anterior <span class="fa-t">قبلی</span></button>
+          <div class="mid">
+            <button id="cheatBtn" class="btn btn-cheat">👀 Cola <span class="fa-t">تقلب</span></button>
+            <button id="finishBtn" class="btn btn-end">Terminar <span class="fa-t">پایان</span></button>
+          </div>
+          <button id="nextBtn" class="btn btn-primary">Próxima <span class="fa-t">بعدی</span> →</button>
+        </div>
+        <div id="dots" class="dots glass"></div>
+      </div>
+
+      <div id="quizEnd" class="glass hero hidden">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120">
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5dfc"/><stop offset="1" stop-color="#16c79a"/></linearGradient></defs>
+            <circle cx="60" cy="60" r="52" class="ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-num"><span id="finalPct">0</span>%</div>
+        </div>
+        <h2 id="endMsg"></h2>
+        <div class="stats">
+          <div class="stat ok"><b id="stOk">0</b><span>Certas <span class="fa-t">درست</span></span></div>
+          <div class="stat bad"><b id="stBad">0</b><span>Erradas <span class="fa-t">اشتباه</span></span></div>
+          <div class="stat skip"><b id="stSkip">0</b><span>Sem resposta <span class="fa-t">بی‌پاسخ</span></span></div>
+          <div class="stat cheat"><b id="stCheat">0</b><span>Cola <span class="fa-t">تقلب</span></span></div>
+        </div>
+        <p class="muted small">As perguntas sem resposta contam como erradas. <span class="fa-t">سؤال‌های بی‌پاسخ اشتباه حساب می‌شوند.</span></p>
+        <div class="end-actions">
+          <button id="reviewBtn" class="btn btn-primary">🔍 Rever respostas <span class="fa-t">مرور پاسخ‌ها</span></button>
+          <button id="retryWrong" class="btn btn-ghost">↻ Repetir erradas <span class="fa-t">تکرار اشتباه‌ها</span></button>
+          <button id="restartBtn" class="btn btn-ghost">Recomeçar <span class="fa-t">از اول</span></button>
+        </div>
+      </div>
+
+      <div id="review" class="hidden">
+        <div class="seg seg-sm" id="reviewFilter">
+          <span class="seg-ind"></span>
+          <button class="seg-btn active" data-f="all">Todas <span class="fa-t">همه</span></button>
+          <button class="seg-btn" data-f="wrong">Erradas <span class="fa-t">اشتباه‌ها</span></button>
+          <button class="seg-btn" data-f="ok">Certas <span class="fa-t">درست‌ها</span></button>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Bom estudo! ✨ <span class="fa-t">موفق باشید!</span></footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass">
+      <div class="modal-icon">⚠️</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText" class="muted"></p>
+      <div class="modal-actions">
+        <button id="modalNo" class="btn btn-ghost">Continuar <span class="fa-t">ادامه</span></button>
+        <button id="modalYes" class="btn btn-end-solid">Terminar <span class="fa-t">پایان</span></button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="../data/comunicacao.js?v=5"></script>
+  <script src="../app.js?v=5"></script>
+</body>
+</html>

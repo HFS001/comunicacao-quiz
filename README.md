@@ -1,14 +1,19 @@
-# Comunicação e Relações Interpessoais — Treino
+# Treino IMT · TVDE
 
-Study and practice site for the "Comunicação e Relações Interpessoais" test (47 questions), with Persian (فارسی) translation.
+Study and practice site for the IMT TVDE exam, with Persian (فارسی) translation.
 
-- **Estudar** — all questions with the correct answer marked. Search, hide answers, and a `فا` button on each question.
-- **Praticar** — quiz mode: shuffled questions, instant feedback, score, and "repeat wrong answers".
-- **فارسی** button (top right) shows the Persian translation everywhere.
+Live: https://hfs001.github.io/comunicacao-quiz/
 
-## Publish on GitHub Pages
+## Structure
 
-1. Create a new public repository on GitHub (e.g. `comunicacao-quiz`).
-2. Upload these files: `index.html`, `style.css`, `app.js`, `data.js`.
-3. Repository → **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
-4. After a minute the site is live at `https://<your-username>.github.io/comunicacao-quiz/`.
+- `index.html` — home page listing all modules (`subjects.js`).
+- `<module>/index.html` — one page per module (`comunicacao/`, `normas/`).
+- `data/<module>.js` — the questions for each module (Portuguese + Persian).
+- `app.js`, `style.css` — shared by every module page.
+
+## Add a new module
+
+1. Create `data/<id>.js` with `SUBJECT` and `QUESTIONS` (copy the format of `data/normas.js`).
+2. Copy `normas/index.html` to `<id>/index.html` and change `../data/normas.js` to `../data/<id>.js`.
+3. In `subjects.js` set `active: true` and `count` for that module.
+4. Bump the `?v=` number on the script/style links so browsers load the new files.

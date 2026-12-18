@@ -8,6 +8,13 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
   };
 
+  /* ---------- Subject header ---------- */
+  document.title = `${SUBJECT.title} — Treino IMT TVDE`;
+  $("#subjTitle").textContent = SUBJECT.title;
+  $("#subjIcon").textContent = SUBJECT.icon;
+  $("#subjFa").textContent = SUBJECT.fa;
+  const BEST = "bestScore:" + SUBJECT.id;
+
   /* ---------- Persian on/off (off by default) ---------- */
   const langBtn = $("#langToggle");
   const setLang = (on) => {
@@ -109,7 +116,7 @@
   };
   $("#totalQ").textContent = QUESTIONS.length;
   const showBest = () => {
-    const best = store.get("bestScore");
+    const best = store.get(BEST);
     $("#bestScore").innerHTML = best ? `🏆 Melhor resultado: ${best}% ${fa("بهترین نتیجه")}` : "";
   };
   showBest();
@@ -244,7 +251,7 @@
       : pct >= 50 ? `Muito bem! 👏 ${fa("آفرین!")}`
       : `Continue a praticar 💪 ${fa("به تمرین ادامه دهید")}`;
     $("#retryWrong").classList.toggle("hidden", wrong.length === 0);
-    if (total === QUESTIONS.length && pct > (+store.get("bestScore") || 0)) store.set("bestScore", pct);
+    if (total === QUESTIONS.length && pct > (+store.get(BEST) || 0)) store.set(BEST, pct);
     showBest();
     if (pct >= 50) setTimeout(confetti, 500);
   };
