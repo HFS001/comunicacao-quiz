@@ -7,7 +7,7 @@ Live: https://hfs001.github.io/comunicacao-quiz/
 ## Structure
 
 - `index.html` — home page listing all modules (`subjects.js`).
-- `<module>/index.html` — one page per module (`comunicacao/`, `normas/`).
+- `<module>/index.html` — one page per module (`oficial/`, `comunicacao/`, `normas/`, `regulamentacao/`, `tecnicas/`, `socorros/`).
 - `data/<module>.js` — the questions for each module (Portuguese + Persian).
 - `app.js`, `style.css` — shared by every module page.
 

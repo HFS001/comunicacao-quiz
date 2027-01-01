@@ -130,8 +130,9 @@
     order = $("#shuffleQ").checked ? shuffle(indices) : indices.slice();
     optOrder = order.map((qi) => {
       let opts = QUESTIONS[qi].o.map((_, j) => j);
-      if ($("#shuffleO").checked) {
-        const last = opts.filter((j) => /^Todas as respostas/i.test(QUESTIONS[qi].o[j][0])); // keep "all of the above" last
+      const byPosition = QUESTIONS[qi].o.some(([pt]) => /R:\s?\d/.test(pt)); // "R:1 e R:3" only makes sense in the original order
+      if ($("#shuffleO").checked && !byPosition) {
+        const last = opts.filter((j) => /^(Todas|Ambas|Nenhuma) /i.test(QUESTIONS[qi].o[j][0])); // keep "all / none of the above" last
         opts = shuffle(opts.filter((j) => !last.includes(j))).concat(last);
       }
       return opts;
